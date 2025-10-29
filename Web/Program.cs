@@ -4,19 +4,14 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ✅ Registrar los servicios ANTES de Build()
 builder.Services.AddApplicationServices();
-
 builder.Services.AddDatabase(builder.Configuration);
+
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Registrar el DbContext dinámicamente
-builder.Services.AddApplicationDbContextFactory(builder.Configuration);
-
-
 var app = builder.Build();
-
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -31,5 +26,4 @@ app.MapControllers();
 
 // Migraciones
 MigrationManager.MigrateAllDatabases(app.Services, builder.Configuration);
-
 app.Run();

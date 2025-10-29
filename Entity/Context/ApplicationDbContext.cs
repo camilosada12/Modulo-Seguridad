@@ -1,19 +1,22 @@
 ﻿using Entity.Model;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Entity.Context
 {
     public class ApplicationDbContext : DbContext
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        // Constructor que usa la inyección de dependencias (runtime)
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
         {
         }
 
+        // 👇 Constructor vacío para usar en tiempo de diseño (migraciones)
+        public ApplicationDbContext()
+        {
+        }
+
+        // DbSets
         public DbSet<User> Users { get; set; }
         public DbSet<Person> Persons { get; set; }
         public DbSet<Rol> Rols { get; set; }
@@ -28,5 +31,6 @@ namespace Entity.Context
         {
             base.OnModelCreating(modelBuilder);
         }
+
     }
 }

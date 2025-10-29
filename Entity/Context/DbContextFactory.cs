@@ -13,26 +13,26 @@ namespace Entity.Context
     {
         public static void AddApplicationDbContextFactory(this IServiceCollection services, IConfiguration configuration)
         {
-            var provider = configuration["DB_PROVIDER"]?.ToLower();
+            var provider = configuration["MigrationProvider"]?.ToLower();
 
             switch (provider)
             {
                 case "mysql":
-                    services.AddDbContext<ApplicationDbContext>(options =>
-                        options.UseMySql(configuration.GetConnectionString("MySqlConnection"),
-                        ServerVersion.AutoDetect(configuration.GetConnectionString("MySqlConnection"))
+                    services.AddDbContext<MySqlApplicationDbContext>(options =>
+                        options.UseMySql(configuration.GetConnectionString("MySql"),
+                        ServerVersion.AutoDetect(configuration.GetConnectionString("MySql"))
                         ));
                     break;
 
                 case "postgres":
                 case "postgresql":
-                    services.AddDbContext<ApplicationDbContext>(options =>
-                        options.UseNpgsql(configuration.GetConnectionString("PostgreConnection")));
+                    services.AddDbContext<postgreApplicationDbContext>(options =>
+                        options.UseNpgsql(configuration.GetConnectionString("Postgres")));
                     break;
 
                 default:
                     services.AddDbContext<ApplicationDbContext>(options =>
-                        options.UseSqlServer(configuration.GetConnectionString("SqlServerConnection")));
+                        options.UseSqlServer(configuration.GetConnectionString("SqlServer")));
                     break;
             }
         }

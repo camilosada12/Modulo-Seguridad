@@ -15,7 +15,7 @@ namespace Business.Implementations.Model_Security
 {
     public class RolUserBusiness : ABaseBusiness<RolUser>, IRolUserBusiness
     {
-        private readonly DbContext _context;
+        private readonly ApplicationDbContext _context;
 
         public RolUserBusiness(IData<RolUser> repository, ILogger<RolUser> logger, ApplicationDbContext context)
             : base(repository, logger)

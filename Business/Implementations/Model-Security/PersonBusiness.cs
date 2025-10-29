@@ -1,6 +1,7 @@
 ﻿using Business.Base;
 using Business.Interfaces.Model_Security;
 using Data.Interfaces.DataBasic;
+using Entity.Context;
 using Entity.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,9 +15,9 @@ namespace Business.Implementations.Model_Security
 {
     public class PersonBusiness : ABaseBusiness<Person>, IPersonBusiness
     {
-        private readonly DbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public PersonBusiness(IData<Person> repository, ILogger<Person> logger, DbContext context)
+        public PersonBusiness(IData<Person> repository, ILogger<Person> logger, ApplicationDbContext context)
             : base(repository, logger)
         {
             _context = context;

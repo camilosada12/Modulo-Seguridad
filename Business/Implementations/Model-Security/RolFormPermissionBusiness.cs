@@ -1,6 +1,7 @@
 ﻿using Business.Base;
 using Business.Interfaces.Model_Security;
 using Data.Interfaces.DataBasic;
+using Entity.Context;
 using Entity.Model;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,9 +15,9 @@ namespace Business.Implementations.Model_Security
 {
     public class RolFormPermissionBusiness : ABaseBusiness<RolFormPermission>, IRolFormPermissionBusiness
     {
-        private readonly DbContext _context;
+        private readonly ApplicationDbContext _context;
 
-        public RolFormPermissionBusiness(IData<RolFormPermission> repository, ILogger<RolFormPermission> logger, DbContext context)
+        public RolFormPermissionBusiness(IData<RolFormPermission> repository, ILogger<RolFormPermission> logger, ApplicationDbContext context)
             : base(repository, logger)
         {
             _context = context;
