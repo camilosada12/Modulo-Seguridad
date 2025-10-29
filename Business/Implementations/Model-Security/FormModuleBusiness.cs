@@ -18,7 +18,7 @@ namespace Business.Implementations.Model_Security
 
         public FormModuleBusiness(IData<FormModule> repository, ILogger<FormModule> logger, DbContext context)
             : base(repository, logger)
-        {
+        {|
             _context = context;
         }
     }
