@@ -10,7 +10,6 @@ namespace Entity.Dto.Base
     {
         public int Id { get; set; }
         public bool Active { get; set; }
-
         public bool is_deleted { get; set; }
     }
 }
