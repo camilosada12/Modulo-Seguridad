@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Entity.Dto.Select
 {
-    public class FormDto : BaseModelGeneric
+    public class FormSelectDto : BaseModelGeneric
     {
     }
 }

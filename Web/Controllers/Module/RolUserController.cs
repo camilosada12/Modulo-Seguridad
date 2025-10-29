@@ -16,6 +16,5 @@ namespace Web.Controllers.Module
         public RolUserController(IBaseBusiness<RolUserDto> service) : base(service)
         {
         }
-    {
     }
 }
